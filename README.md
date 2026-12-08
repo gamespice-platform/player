@@ -4,12 +4,27 @@ One shared record per player, so team, class, alive state and stats stop living 
 
 `GSPlayerRoster` holds the rows. `GSPlayer` is the node that represents a player in the scene. `GSPlayerComponent` is the base class other player addons extend.
 
-## Install
+## What it does
+
+| Feature | State |
+| --- | --- |
+| One roster record per player: team, class, character, alive state, counters (`GSPlayerRecord`, `GSPlayerRoster`) | Works |
+| Held seat and rejoin after a reconnect (`reconnect_window_sec`) | Works |
+| Client mirror of the roster (`apply_wire`) | Works |
+| Layered config: defaults, JSON, environment, command line (`GSPlayerConfig`) | Works |
+| Player node and components for 2D, 3D and bodyless players (`GSPlayer`, `GSPlayerComponent`) | Works |
+
+## Install / Getting started
 
 1. Copy `addons/gs_player/` and `addons/gs_core/` into your project.
 2. Enable both in *Project > Project Settings > Plugins*.
 
 Needs Godot 4.7 or newer.
+
+```bash
+git clone https://github.com/gamespice-platform/player
+cp -r player/addons/gs_player your-project/addons/   # then enable the plugin; copy gs_core too
+```
 
 ## Use
 
