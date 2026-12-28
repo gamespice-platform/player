@@ -63,6 +63,8 @@ signal alive_changed(key: String, alive: bool)
 
 var _records: Dictionary = {}
 
+static var _sim: Object = ClassDB.instantiate(&"GSSimRoster")
+
 ## Insertion order, so [method keys] is stable across machines.
 ##
 ## A [Dictionary]'s order is an implementation detail and two machines iterating one in
@@ -214,22 +216,10 @@ func remove(key: String, reason: StringName = &"left") -> GSResult:
 ## whole uptime of the server.
 func advance(tick: int) -> PackedStringArray:
 	var window := config.reconnect_window_ticks()
-	var dropped := PackedStringArray()
-
 	if window <= 0 or not authoritative:
-		return dropped
+		return PackedStringArray()
 
-	for key: Variant in _records.keys():
-		var record: GSPlayerRecord = _records[key]
-
-		if record.connected():
-			continue
-
-		if tick - record.disconnected_tick >= window:
-			dropped.append(String(key))
-
-	dropped.sort()
-
+	var dropped: PackedStringArray = _sim.call(&"expired", _records, tick, window)  # perf-lint: allow dynamic_call a native class reached by name
 	for key in dropped:
 		var _res := remove(key, &"timed_out")
 

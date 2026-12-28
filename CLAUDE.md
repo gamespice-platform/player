@@ -4,7 +4,7 @@ Who is in the session, and what represents them while they are in the world. `GS
 
 Read the family [CLAUDE.md](../../CLAUDE.md) first.
 
-**The distributable is `addons/gs_player/`.** It requires [GameSpice Core](../gs-core) and nothing else (`ln -s ../../gs-core/addons/gs_core addons/gs_core`, gitignored).
+**The distributable is `addons/gs_player/`.** It requires [GameSpice Core](../gs-core) and gs-sim's library (`ln -s ../../gs-core/addons/gs_core addons/gs_core`, gitignored).
 
 ## Read before
 
