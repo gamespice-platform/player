@@ -215,15 +215,7 @@ func remove(key: String, reason: StringName = &"left") -> GSResult:
 ## somebody tries to rejoin is a window that never expires, and the roster grows for the
 ## whole uptime of the server.
 func advance(tick: int) -> PackedStringArray:
-	var window := config.reconnect_window_ticks()
-	if window <= 0 or not authoritative:
-		return PackedStringArray()
-
-	var dropped: PackedStringArray = _sim.call(&"expired", _records, tick, window)  # perf-lint: allow dynamic_call a native class reached by name
-	for key in dropped:
-		var _res := remove(key, &"timed_out")
-
-	return dropped
+	return _sim.call(&"advance", self, tick)  # perf-lint: allow dynamic_call a native class reached by name
 
 
 # --- Fields -----------------------------------------------------------------

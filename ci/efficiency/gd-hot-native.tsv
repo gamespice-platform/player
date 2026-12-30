@@ -38,7 +38,7 @@ addons/gs_player/runtime/gs_player_roster.gd::_name_taken::hot_gdscript	6
 addons/gs_player/runtime/gs_player_roster.gd::_refuse_mirror::hot_gdscript	7
 addons/gs_player/runtime/gs_player_roster.gd::_set_field::hot_gdscript	10
 addons/gs_player/runtime/gs_player_roster.gd::_unique_name::hot_gdscript	10
-addons/gs_player/runtime/gs_player_roster.gd::advance::hot_gdscript	14
+addons/gs_player/runtime/gs_player_roster.gd::advance::hot_gdscript	1
 addons/gs_player/runtime/gs_player_roster.gd::alive_count::hot_gdscript	5
 addons/gs_player/runtime/gs_player_roster.gd::alive_keys::hot_gdscript	5
 addons/gs_player/runtime/gs_player_roster.gd::apply_row::hot_gdscript	18
