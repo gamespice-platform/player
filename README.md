@@ -2,6 +2,8 @@
 
 One shared record per player, so team, class, alive state and stats stop living in four separate dictionaries that disagree after a reconnect.
 
+Requires Godot 4.7+.
+
 `GSPlayerRoster` holds the rows. `GSPlayer` is the node that represents a player in the scene. `GSPlayerComponent` is the base class other player addons extend.
 
 ## What it does
@@ -19,7 +21,7 @@ One shared record per player, so team, class, alive state and stats stop living 
 1. Copy `addons/gs_player/` and `addons/gs_core/` into your project.
 2. Enable both in *Project > Project Settings > Plugins*.
 
-Needs Godot 4.7 or newer.
+Needs Godot 4.7+.
 
 ```bash
 git clone https://github.com/gamespice-platform/player
