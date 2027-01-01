@@ -55,6 +55,7 @@ func _exit_tree() -> void:
 # --- Binding ----------------------------------------------------------------
 
 ## The player this belongs to, or null.
+# hot-script: hook a game may override it: anim_driver.rs reads the roster row natively and calls these only when overridden. Per-tick work here: WRITE IT IN RUST.
 func player() -> GSPlayer:
 	if _player == null or not is_instance_valid(_player):
 		_bind()
@@ -62,6 +63,7 @@ func player() -> GSPlayer:
 	return _player
 
 
+# hot-script: hook a game may override it: anim_driver.rs reads the roster row natively and calls these only when overridden. Per-tick work here: WRITE IT IN RUST.
 func is_bound() -> bool:
 	return _player != null and is_instance_valid(_player)
 
@@ -91,6 +93,7 @@ func component_name() -> String:
 	return get_class()
 
 
+# hot-script: rules runs once at load or setup: binding when a player node, its key or its roster enters or leaves the tree. Per-tick work here: WRITE IT IN RUST.
 func _bind() -> void:
 	if not is_inside_tree():
 		return
@@ -119,6 +122,7 @@ func _bind() -> void:
 	player_bound.emit(_player)
 
 
+# hot-script: rules runs once at load or setup: binding when a player node, its key or its roster enters or leaves the tree. Per-tick work here: WRITE IT IN RUST.
 func _unbind() -> void:
 	if _player == null:
 		return

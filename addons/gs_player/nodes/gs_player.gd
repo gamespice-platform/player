@@ -130,6 +130,7 @@ func _regroup() -> void:
 		add_to_group(StringName("gs_player_%s" % player_key))
 
 
+# hot-script: rules runs once at load or setup: binding when a player node, its key or its roster enters or leaves the tree. Per-tick work here: WRITE IT IN RUST.
 func _resolve_roster() -> void:
 	var wanted: GSPlayerRoster = null
 
@@ -149,6 +150,7 @@ func _resolve_roster() -> void:
 		_roster.joined.connect(_on_roster_joined)
 
 
+# hot-script: rules runs once at load or setup: binding when a player node, its key or its roster enters or leaves the tree. Per-tick work here: WRITE IT IN RUST.
 func _disconnect_roster() -> void:
 	if _roster == null:
 		return
@@ -176,6 +178,7 @@ func _on_roster_joined(record: GSPlayerRecord) -> void:
 
 # --- Reading ----------------------------------------------------------------
 
+# hot-script: hook a game may override it: anim_driver.rs reads the roster row natively and calls these only when overridden. Per-tick work here: WRITE IT IN RUST.
 func roster() -> GSPlayerRoster:
 	if _roster == null:
 		_resolve_roster()
@@ -184,6 +187,7 @@ func roster() -> GSPlayerRoster:
 
 
 ## This player's row, or null.
+# hot-script: hook a game may override it: anim_driver.rs reads the roster row natively and calls these only when overridden. Per-tick work here: WRITE IT IN RUST.
 func record() -> GSPlayerRecord:
 	var r := roster()
 	return r.get_record(player_key) if r != null else null
@@ -193,6 +197,7 @@ func is_bound() -> bool:
 	return _bound
 
 
+# hot-script: rules runs on an event: read when a character is chosen. Per-tick work here: WRITE IT IN RUST.
 func team() -> StringName:
 	var rec := record()
 	return rec.team if rec != null else &""

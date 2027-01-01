@@ -329,6 +329,7 @@ func has_player(key: String) -> bool:
 	return _records.has(key)
 
 
+# hot-script: hook a game may override it: anim_driver.rs and. Per-tick work here: WRITE IT IN RUST.
 func get_record(key: String) -> GSPlayerRecord:
 	return _records.get(key, null)
 
@@ -573,6 +574,7 @@ func _set_field(key: String, field: StringName, value: Variant) -> GSResult:
 	return GSResult.success(record)
 
 
+# hot-script: rules runs on an event: join, leave, team, class or character change, death, spawn. Per-tick work here: WRITE IT IN RUST.
 func _refuse_mirror(what: String) -> GSResult:
 	return GSResult.fail(
 		GSError.CODE_FORBIDDEN,
