@@ -248,7 +248,7 @@ func body() -> Node:
 ## One accessor for both dimensions, with Z unused in 2D, because every consumer —
 ## GameSpice Spawn's danger scoring, GameSpice Spectate's camera, a HUD's compass — otherwise needs
 ## its own branch and one of them gets it wrong.
-func world_position() -> Vector3:
+func world_position() -> Vector3:  # hot-script: hook asked only for a subclass that overrides it. Per-tick work here: WRITE IT IN RUST.
 	var b := body()
 
 	if b is Node3D:
