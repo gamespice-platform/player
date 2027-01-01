@@ -228,6 +228,7 @@ func spawn_team() -> StringName:
 
 
 ## The physics body, if this player has one.
+# hot-script: hook asked by gs-sim only where a game overrides it. Per-tick work here: WRITE IT IN RUST.
 func body() -> Node:
 	if _body != null and is_instance_valid(_body):
 		return _body
@@ -311,6 +312,7 @@ func _gather_components(node: Node, out: Array[GSPlayerComponent]) -> void:
 # --- Finding ----------------------------------------------------------------
 
 ## The [GSPlayer] a node belongs to, by walking up. Null for a node outside one.
+# hot-script: rules runs at load, on an event or for tools. Per-tick work here: WRITE IT IN RUST.
 static func of(node: Node) -> GSPlayer:
 	var at := node
 
