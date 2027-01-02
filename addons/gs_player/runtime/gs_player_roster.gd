@@ -144,10 +144,16 @@ func join(key: String, display_name: String = "", peer_id: int = 0, tick: int = 
 	return GSResult.success(record)
 
 
+# hot-script: rules one call per bot added to the session
 ## Adds a bot. Same record, counted against its own cap.
 func join_bot(key: String, display_name: String = "", tick: int = 0) -> GSResult:
 	if not authoritative:
 		return _refuse_mirror("join_bot")
+
+	var held := get_record(key)
+
+	if held != null and not held.bot:
+		return GSResult.fail(GSError.CODE_STATE, "That key is a person's seat, not a bot's.")
 
 	var full := _capacity_refusal(true)
 
