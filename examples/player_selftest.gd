@@ -13,7 +13,7 @@ extends Node
 ## [/codeblock]
 
 const SECTIONS := 8
-const CHECKS := 160
+const CHECKS := 162
 
 const RATE := 64
 
@@ -132,6 +132,7 @@ func _test_config() -> void:
 	_check(c.clean_name("  Ada  ") == "Ada", "a name is trimmed")
 	_check(c.clean_name("") == "Player", "an empty one gets a default")
 	_check(c.clean_name("   ") == "Player", "and so does whitespace")
+	_check(c.clean_name("A\nd\u202ea") == "Ada", "control characters and overrides are dropped")
 	_check(
 		c.clean_name("x".repeat(500)).length() == c.max_name_length,
 		"a long one is truncated rather than refused — bouncing somebody off a server "
@@ -189,6 +190,14 @@ func _test_join_and_leave() -> void:
 	var _b := roster.join_bot("bot_1", "Bot One", 0)
 	_check(roster.bot_count() == 1, "a bot joins as a bot")
 	_check(roster.get_record("bot_1").bot, "and says so")
+
+	var seats := GSPlayerRoster.new()
+	seats.register_service = false
+	add_child(seats)
+	var _eve := seats.join("eve", "Eve", 3, 1)
+	var _dropped := seats.note_disconnected("eve", 2)
+	_check(not seats.join_bot("eve").ok and not seats.get_record("eve").bot, "a bot cannot take a person's held seat")
+	seats.queue_free()
 
 	_check(roster.join("zoe", "Zoe", 9, 102).ok, "a third joins")
 	_check(

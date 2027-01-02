@@ -86,6 +86,11 @@ func reconnect_window_ticks() -> int:
 	return int(round(reconnect_window_sec * float(maxi(1, tick_rate))))
 
 
+static var _unprintable := RegEx.create_from_string(
+	"[\\x01-\\x1F\\x7F-\\x9F\\x{200B}\\x{200E}\\x{200F}\\x{2028}-\\x{202E}\\x{2060}-\\x{2069}\\x{FEFF}]"
+)
+
+
 ## Trims and defaults a display name. Never refuses one.
 ##
 ## Truncation rather than rejection: a player whose name is one character too long
@@ -93,7 +98,9 @@ func reconnect_window_ticks() -> int:
 ## length. GameSpice User is where the stricter validation lives, for a session that has
 ## identity at all.
 func clean_name(raw: String) -> String:
-	var name := raw.strip_edges()
+	# Control characters and direction overrides would let a name add lines to a chat
+	# or reorder the text round it.
+	var name := _unprintable.sub(raw, "", true).strip_edges()
 
 	if name == "":
 		name = default_name
