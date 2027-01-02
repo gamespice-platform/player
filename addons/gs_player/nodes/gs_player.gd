@@ -228,7 +228,7 @@ func spawn_team() -> StringName:
 
 
 ## The physics body, if this player has one.
-# hot-script: hook asked by gs-sim only where a game overrides it. Per-tick work here: WRITE IT IN RUST.
+# native-twin: GSSimListRules.collision_child
 func body() -> Node:
 	if _body != null and is_instance_valid(_body):
 		return _body
@@ -236,10 +236,7 @@ func body() -> Node:
 	if body_ref != null:
 		_body = body_ref.resolve_or_null(self, CHANNEL)
 	else:
-		for child in get_children():
-			if child is CollisionObject2D or child is CollisionObject3D:
-				_body = child
-				break
+		_body = ClassDB.class_call_static(&"GSSimListRules", &"collision_child", self)
 
 	return _body
 
@@ -312,16 +309,9 @@ func _gather_components(node: Node, out: Array[GSPlayerComponent]) -> void:
 # --- Finding ----------------------------------------------------------------
 
 ## The [GSPlayer] a node belongs to, by walking up. Null for a node outside one.
-# hot-script: rules runs at load, on an event or for tools. Per-tick work here: WRITE IT IN RUST.
+# native-twin: GSSimListRules.nearest_running
 static func of(node: Node) -> GSPlayer:
-	var at := node
-
-	while at != null:
-		if at is GSPlayer:
-			return at as GSPlayer
-		at = at.get_parent()
-
-	return null
+	return ClassDB.class_call_static(&"GSSimListRules", &"nearest_running", node, GSPlayer) as GSPlayer
 
 
 ## Every player node in the tree, by group.
